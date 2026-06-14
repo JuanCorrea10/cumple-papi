@@ -1,0 +1,465 @@
+/* =========================================================
+   VARIABLES DE COLOR
+   =========================================================
+   Aquí guardamos los colores con un nombre. Así, si algún día
+   queremos cambiar el dorado, lo cambiamos en UN solo lugar y
+   se actualiza en toda la página. Se usan así: var(--dorado)
+   ========================================================= */
+:root {
+    --fondo:        #0d0d10;   /* negro casi puro */
+    --fondo-suave:  #16161b;   /* gris muy oscuro para tarjetas */
+    --texto:        #ece9e2;   /* blanco cálido */
+    --texto-tenue:  #9a978f;   /* gris para textos secundarios */
+    --dorado:       #d4af37;   /* el color estrella ✨ */
+    --dorado-claro: #f0d77b;
+}
+
+/* =========================================================
+   RESET BÁSICO
+   =========================================================
+   El navegador trae márgenes y rellenos por defecto que
+   estorban. Los ponemos en cero para empezar desde limpio.
+   box-sizing: border-box hace que el tamaño de las cajas
+   sea más fácil de calcular.
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;   /* el scroll se desliza suave, no de golpe */
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;        /* evita barras de scroll horizontales feas */
+}
+
+/* Todos los títulos usan la letra elegante */
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Una clase de ayuda para pintar texto de dorado */
+.dorado {
+    color: var(--dorado);
+}
+
+/* =========================================================
+   HERO (la portada)
+   ========================================================= */
+.hero {
+    min-height: 100vh;              /* ocupa toda la altura de la pantalla */
+    display: flex;                  /* centramos el contenido... */
+    flex-direction: column;
+    align-items: center;            /* ...horizontalmente */
+    justify-content: center;        /* ...y verticalmente */
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    /* Un degradado sutil para que el fondo no sea plano */
+    background:
+        radial-gradient(circle at 50% 0%, rgba(212,175,55,0.12), transparent 55%),
+        var(--fondo);
+}
+
+.hero-fecha {
+    color: var(--dorado);
+    letter-spacing: 0.3em;          /* letras separaditas = se ve fino */
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-titulo {
+    font-size: clamp(3rem, 12vw, 7rem);  /* crece según el tamaño de pantalla */
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtitulo {
+    color: var(--texto-tenue);
+    font-size: 1.1rem;
+    font-weight: 300;
+    max-width: 30rem;
+}
+
+.hero-autor {
+    color: var(--texto-tenue);
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+/* El indicador de "desliza" abajo del todo */
+.hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    color: var(--texto-tenue);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.flecha-abajo {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+    animation: rebote 1.8s infinite;   /* la flecha rebota sin parar */
+}
+
+/* Definición de la animación de rebote */
+@keyframes rebote {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(10px); }
+}
+
+/* =========================================================
+   SECCIONES GENÉRICAS
+   ========================================================= */
+.seccion {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem;
+}
+
+.seccion-encabezado {
+    margin-bottom: 3rem;
+}
+
+.seccion-etiqueta {
+    color: var(--dorado);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.seccion h2 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+/* =========================================================
+   TARJETA QUE SE VOLTEA (3D)
+   =========================================================
+   1) .tarjeta da la PERSPECTIVA (la profundidad de la escena).
+   2) .tarjeta-interior es lo que GIRA. Tiene preserve-3d para
+      que sus dos caras vivan en el espacio 3D.
+   3) Cuando el JS le añade la clase .volteada, giramos el
+      interior 180° y se ve la carta de atrás.
+   ========================================================= */
+.tarjeta {
+    width: min(90vw, 30rem);   /* ancho cómodo en celular y en compu */
+    height: 26rem;
+    perspective: 1200px;       /* 👈 la magia de la profundidad 3D */
+    cursor: pointer;           /* el mouse muestra "manita" = se puede tocar */
+}
+
+.tarjeta-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;          /* 👈 trata a las caras como 3D */
+    transition: transform 0.9s ease;       /* el giro dura 0.9s y es suave */
+}
+
+/* Cuando la tarjeta tiene la clase .volteada, giramos el interior */
+.tarjeta.volteada .tarjeta-interior {
+    transform: rotateY(180deg);
+}
+
+/* Las dos caras se apilan una encima de otra, ocupando todo */
+.tarjeta-cara {
+    position: absolute;
+    inset: 0;                              /* top/right/bottom/left = 0 */
+    backface-visibility: hidden;           /* 👈 oculta la parte de atrás */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(212,175,55,0.35);
+    background: var(--fondo-suave);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* Cara de adelante */
+.tarjeta-frente {
+    color: var(--texto-tenue);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.tarjeta-sobre {
+    font-size: 4rem;
+    color: var(--dorado);
+    margin-bottom: 1.5rem;
+}
+
+/* Cara de atrás: empieza ya girada 180°, así al voltear queda derecha */
+.tarjeta-reverso {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, #1c1c22, #121216);
+}
+
+.carta-texto {
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.carta-texto p {
+    margin-bottom: 0.7rem;
+}
+
+.carta-firma {
+    color: var(--dorado);
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+/* =========================================================
+   CIERRE
+   ========================================================= */
+.cierre {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: var(--fondo-suave);
+}
+
+.cierre h2 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+.cierre p {
+    color: var(--texto-tenue);
+}
+
+/* =========================================================
+   CARRUSEL DE FOTOS
+   ========================================================= */
+.carrusel {
+    display: flex;             /* flecha | ventana | flecha, en fila */
+    align-items: center;
+    gap: 1rem;
+    width: min(92vw, 40rem);
+}
+
+/* El ESCENARIO 3D: position relative para que las fotos (que son
+   absolute) se ubiquen respecto a él. perspective le da profundidad
+   (igual que en la tarjeta voladora). */
+.coverflow {
+    position: relative;
+    flex: 1;                   /* ocupa el espacio del medio */
+    height: 18rem;
+    perspective: 1000px;
+}
+
+/* Por DEFECTO todas las fotos están apiladas en el centro,
+   chiquitas e invisibles. Las clases de abajo (que pone el JS)
+   reubican la del centro y sus vecinas. La transition hace que
+   moverse entre un estado y otro se vea suave (como que gira). */
+.cover-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15rem;
+    height: 15rem;
+    object-fit: cover;
+    border-radius: 1rem;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+    z-index: 1;
+}
+
+/* La del CENTRO: grande, al frente y con sombra */
+.cover-img.activa {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    z-index: 3;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+/* La ANTERIOR: a la izquierda, chiquita y girada hacia adentro */
+.cover-img.izquierda {
+    transform: translate(-115%, -50%) scale(0.7) rotateY(35deg);
+    opacity: 0.55;
+    z-index: 2;
+}
+
+/* La SIGUIENTE: a la derecha, chiquita y girada hacia adentro */
+.cover-img.derecha {
+    transform: translate(15%, -50%) scale(0.7) rotateY(-35deg);
+    opacity: 0.55;
+    z-index: 2;
+}
+
+/* Las flechas redondas */
+.flecha {
+    flex-shrink: 0;            /* que no se aplasten */
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 1px solid rgba(212,175,55,0.5);
+    background: var(--fondo-suave);
+    color: var(--dorado);
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.flecha:hover {
+    background: var(--dorado);
+    color: var(--fondo);
+    transform: scale(1.1);
+}
+
+/* =========================================================
+   BOTÓN DE CONFETI
+   ========================================================= */
+.boton-confeti {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--fondo);                       /* texto oscuro sobre el dorado */
+    background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;                        /* bordes bien redondos (pastilla) */
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(212,175,55,0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Al pasar el mouse, el botón crece un poquito y brilla más */
+.boton-confeti:hover {
+    transform: scale(1.07);
+    box-shadow: 0 14px 40px rgba(212,175,55,0.5);
+}
+
+/* Al presionarlo, se hunde un poco (se siente "clicable") */
+.boton-confeti:active {
+    transform: scale(0.97);
+}
+
+/* =========================================================
+   CONFETI (los papelitos que caen)
+   =========================================================
+   Cada papelito es un cuadradito que el JavaScript crea.
+   position: fixed lo saca del flujo normal y lo deja flotar
+   sobre toda la pantalla. Empieza arriba (top: -20px) y la
+   animación "caer" lo lleva hasta abajo girando.
+   ========================================================= */
+.confeti {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 12px;
+    z-index: 9999;             /* por encima de todo lo demás */
+    pointer-events: none;      /* no estorba los clics del mouse */
+    /* el color, la posición horizontal y la duración los pone
+       el JavaScript, porque cada papelito es distinto */
+    animation-name: caer;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;   /* se queda en el último fotograma */
+}
+
+@keyframes caer {
+    to {
+        /* baja toda la pantalla (100vh) mientras gira 2 vueltas */
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   BOTÓN DE MÚSICA (flotante)
+   =========================================================
+   position: fixed lo "pega" a una esquina de la pantalla,
+   y ahí se queda aunque hagas scroll.
+   ========================================================= */
+.boton-musica {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;                 /* círculo perfecto */
+    border: none;
+    background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+    color: var(--fondo);
+    font-size: 1.1rem;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(212,175,55,0.45);
+    transition: transform 0.2s ease;
+}
+
+.boton-musica:hover {
+    transform: scale(1.1);
+}
+
+/* Por defecto se ve el ▶ (play) y se esconde el ❚❚ (pausa) */
+.boton-musica .icono-pausa { display: none; }
+.boton-musica .icono-play  { display: block; }
+
+/* Cuando el botón tiene la clase .sonando, cambiamos los íconos */
+.boton-musica.sonando .icono-play  { display: none; }
+.boton-musica.sonando .icono-pausa { display: block; }
+
+/* Las ondas: dos círculos detrás del botón que crecen y se
+   desvanecen, SOLO cuando la música suena (clase .sonando). */
+.onda {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--dorado);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.boton-musica.sonando .onda {
+    animation: onda-pulso 1.8s ease-out infinite;
+}
+
+/* La segunda onda empieza más tarde, para que salgan en turnos */
+.boton-musica.sonando .onda:nth-child(2) {
+    animation-delay: 0.9s;
+}
+
+@keyframes onda-pulso {
+    0%   { transform: scale(1);   opacity: 0.7; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* =========================================================
+   ANIMACIÓN AL HACER SCROLL (.fade-in)
+   =========================================================
+   Los elementos con .fade-in empiezan invisibles y un poco
+   abajo. Cuando el JavaScript les añade la clase .visible,
+   aparecen suavemente. (Esto ya lo conoces de la web de mamá)
+   ========================================================= */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

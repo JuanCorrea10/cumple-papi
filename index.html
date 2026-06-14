@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día del Padre, Papá</title>
+
+    <!-- Fuentes bonitas traídas de Google Fonts:
+         · Playfair Display = letra elegante con serifa (para los títulos)
+         · Inter            = letra limpia y moderna (para el texto normal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Nuestra hoja de estilos (los colores, tamaños, posiciones...) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- =========================================================
+         SECCIÓN 1 — HERO (la portada)
+         Es lo primero que ve papá al abrir la página.
+         ========================================================= -->
+    <header class="hero">
+        <div class="hero-contenido">
+            <p class="hero-fecha">21 de junio · 2026</p>
+            <h1 class="hero-titulo">Feliz Día,<br><span class="dorado">Papá</span></h1>
+            <p class="hero-subtitulo">Un pequeño regalo hecho con código (y con cariño)</p>
+            <p class="hero-autor">— Por: Juan Correa</p>
+        </div>
+
+        <!-- Indicador de "desliza hacia abajo" -->
+        <div class="hero-scroll" aria-hidden="true">
+            <span>desliza para descubrir</span>
+            <div class="flecha-abajo">↓</div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =========================================================
+             SECCIÓN 2 — TARJETA SORPRESA (¡la construiremos juntos!)
+             Aquí irá la tarjeta que se voltea al hacer clic.
+             ========================================================= -->
+        <section class="seccion" id="sorpresa">
+            <div class="seccion-encabezado fade-in">
+                <p class="seccion-etiqueta">— Toca para descubrir —</p>
+                <h2>Una sorpresa para ti</h2>
+            </div>
+
+            <!-- LA TARJETA QUE SE VOLTEA
+                 · .tarjeta          = el marco con la "perspectiva" 3D
+                 · .tarjeta-interior = lo que de verdad gira
+                 · .tarjeta-frente   = la cara que se ve al inicio
+                 · .tarjeta-reverso  = la carta secreta (empieza girada) -->
+            <div class="tarjeta fade-in" id="tarjeta">
+                <div class="tarjeta-interior">
+
+                    <!-- CARA DE ADELANTE -->
+                    <div class="tarjeta-cara tarjeta-frente">
+                        <span class="tarjeta-sobre">✉</span>
+                        <p>Toca para abrir tu carta</p>
+                    </div>
+
+                    <!-- CARA DE ATRÁS (la carta) -->
+                    <div class="tarjeta-cara tarjeta-reverso">
+                        <div class="carta-texto">
+                            <p>Querido papá <span class="dorado">(Alias Bobito)</span>,</p>
+                            <p>Hice esta página con código, solo para ti. Quería darte algo que sepas el valor que tiene detras</p>
+                            <p>Gracias por enseñarme tantas cosas y por apasionarte por lo que amas: la tecnología, tus partidos de squash conmigo, el golf… y por siempre estar ahí para mí.</p>
+                            <p>Tambien amo ver series contigo como breaking bad y te agradezco por siempre querer verlas conmigo.</p>
+                            <p>Feliz Día del Padre.</p>
+                            <p class="carta-firma">Con cariño,<br>Mini Me</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN 2.5 — GALERÍA / CARRUSEL DE FOTOS
+             · .carrusel-ventana = la "ventana" que solo deja ver 1 foto
+             · .carrusel-track   = la fila larga que se desliza
+             · cada .carrusel-img = una diapositiva (por ahora de color)
+             ========================================================= -->
+        <section class="seccion" id="galeria">
+            <div class="seccion-encabezado fade-in">
+                <p class="seccion-etiqueta">— Recuerdos —</p>
+                <h2>Momentos juntos</h2>
+            </div>
+
+            <div class="carrusel fade-in">
+                <!-- Flecha izquierda -->
+                <button class="flecha" id="flecha-izq" aria-label="Foto anterior">‹</button>
+
+                <!-- El "escenario" 3D donde flotan las fotos -->
+                <div class="coverflow" id="coverflow">
+                    <!-- El atributo "alt" describe la foto. Cámbialo por una
+                         descripción real de cada recuerdo. -->
+                    <img src="img/Foto_1.jpeg" alt="Recuerdo 1" class="cover-img">
+                    <img src="img/Foto_2.jpeg" alt="Recuerdo 2" class="cover-img">
+                    <img src="img/Foto_3.jpeg" alt="Recuerdo 3" class="cover-img">
+                    <img src="img/Foto_4.jpeg" alt="Recuerdo 4" class="cover-img">
+                </div>
+
+                <!-- Flecha derecha -->
+                <button class="flecha" id="flecha-der" aria-label="Foto siguiente">›</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN 3 — BOTÓN DE CELEBRACIÓN (¡con confeti!)
+             Aquí irá el botón que lanza confeti.
+             ========================================================= -->
+        <section class="seccion" id="celebrar">
+            <div class="seccion-encabezado fade-in">
+                <p class="seccion-etiqueta">— ¡A celebrar! —</p>
+                <h2>Presiona el botón</h2>
+            </div>
+
+            <!-- El botón que lanzará el confeti. Tiene un id para
+                 que el JavaScript lo pueda "agarrar". -->
+            <button class="boton-confeti" id="boton-confeti">🎉 ¡Celebrar! 🎉</button>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         CIERRE
+         ========================================================= -->
+    <footer class="cierre fade-in">
+        <h2>Te quiero, papá</h2>
+        <p>Hoy y siempre.</p>
+    </footer>
+
+    <!-- =========================================================
+         REPRODUCTOR DE MÚSICA
+         · <audio> queda invisible (sin "controls"). loop = se repite.
+         · El botón flotante de abajo es el que la enciende/apaga.
+         ========================================================= -->
+    <audio id="cancion" src="audio/cancion.mp3" loop></audio>
+
+    <button class="boton-musica" id="boton-musica" aria-label="Reproducir música">
+        <!-- Dos ondas que se animan cuando suena la música -->
+        <span class="onda"></span>
+        <span class="onda"></span>
+        <!-- Los dos íconos: el CSS muestra uno u otro según si suena -->
+        <span class="icono-play">▶</span>
+        <span class="icono-pausa">❚❚</span>
+    </button>
+
+    <!-- Nuestro JavaScript (la parte que hace que las cosas se muevan) -->
+    <script src="script.js"></script>
+</body>
+</html>
